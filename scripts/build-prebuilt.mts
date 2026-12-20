@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+/**
+ * @file scripts/build-prebuilt.mts
+ * @description Delegates SemVer-Triplet computation, manifest sync, and OCI
+ * prebuilt packing to **awesome-os/buildchain** (`buildchain/toolchain/index.mts`).
+ */
+import { existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+
+function resolveBuildchainDir(): string {
+  const candidates = [
+    process.env.AWESOME_BUILDCHAIN_DIR,
+    join(root, '.buildchain'),
+    join(root, '..', 'buildchain'),
+  ].filter((p): p is string => Boolean(p));
+  for (const c of candidates) {
+    if (existsSync(join(c, 'buildchain', 'toolchain', 'index.mts'))) return resolve(c);
+  }
+  throw new Error(
+    'awesome-os/buildchain not found. Clone https://github.com/awesome-os/buildchain into ./.buildchain or ../buildchain (or set AWESOME_BUILDCHAIN_DIR).',
+  );
+}
+
+const buildchainDir = resolveBuildchainDir();
+const toolchain = await import(
+  pathToFileURL(join(buildchainDir, 'buildchain', 'toolchain', 'index.mts')).href
+);
+
+const res = toolchain.syncAndPackPrebuilt({
+  rootDir: root,
+  repoSlug: 'awesome-os/cap-electron',
+  abiFiles: ['src/capability.mts'],
+  implFiles: [
+    'src/capability.mts',
+    'src/index.mts',
+    'src/asar-reader.mts',
+    'src/runtime-stubs.mts',
+    'src/vscode-desktop-shims.mts',
+    'src/global-ai-shim.mts',
+    'src/cli.mts',
+    'src/electron-hook.mts',
+  ],
+  pack: args.includes('--pack'),
+});
+
+console.log(
+  JSON.stringify({
+    ok: true,
+    version: res.triplet.version,
+    tag: res.triplet.tag,
+    triplet: { abi: res.triplet.abi, signature: res.triplet.signature, impl: res.triplet.impl },
+    sha256: res.sha256,
+    packed: res.packed,
+  }),
+);

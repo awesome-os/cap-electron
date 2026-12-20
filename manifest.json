@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-electron",
+  "name": "Awesome-OS Electron Compatibility Capability",
+  "version": "0.0.0-t5f698651.a6393564.8aa131ce.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Zero-copy shared Sectium runtime implementing Electron APIs (app, BrowserWindow, ipcMain, contextBridge, ASAR reader, desktop shims, and sovereign globalThis.ai bridge) with zero external dependencies.",
+  "kinds": [
+    "runtime",
+    "desktop",
+    "electron"
+  ],
+  "isolation": "section",
+  "osCaps": [
+    "PROACTOR_NATIVE_IO"
+  ],
+  "provides": [
+    "electron.resolveBinary",
+    "electron.asar",
+    "electron.launch",
+    "electron.version"
+  ],
+  "requires": [
+    "io.github.awesome-os.cap-chromium-content"
+  ],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts",
+    "cli": "src/cli.mts",
+    "hook": "src/electron-hook.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "5f698651",
+    "signature": "a6393564",
+    "impl": "8aa131ce"
+  }
+}

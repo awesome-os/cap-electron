@@ -1,0 +1,15 @@
+name: Capability CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: awesome-os/.github/.github/workflows/capability-ci.yml@main

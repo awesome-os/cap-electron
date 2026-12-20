@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/cap-electron (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t5f698651.a6393564.8aa131ce.0
+abi=5f698651
+signature=a6393564
+impl=8aa131ce
+version=0.0.0-t5f698651.a6393564.8aa131ce.0
+release=https://github.com/awesome-os/cap-electron/releases/download/v0.0.0-t5f698651.a6393564.8aa131ce.0
+source_commit=0000000000000000000000000000000000000000
+win32_x86_64=4c3815c270856ceaf16a8572ce899a2f055cab74dfaae467aee2190456708941
+linux_x86_64=4c3815c270856ceaf16a8572ce899a2f055cab74dfaae467aee2190456708941
+linux_aarch64=4c3815c270856ceaf16a8572ce899a2f055cab74dfaae467aee2190456708941
+darwin_arm64=4c3815c270856ceaf16a8572ce899a2f055cab74dfaae467aee2190456708941

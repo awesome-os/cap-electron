@@ -1,0 +1,21 @@
+{
+  "name": "@awesome-os/cap-electron",
+  "version": "0.0.0-t5f698651.a6393564.8aa131ce.0",
+  "type": "module",
+  "description": "Awesome-OS Electron Compatibility Capability — zero-copy shared Sectium runtime (app, BrowserWindow, ipcMain, contextBridge, ASAR reader)",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts",
+    "./asar": "./src/asar-reader.mts",
+    "./hook": "./src/electron-hook.mts",
+    "./global-ai": "./src/global-ai-shim.mts"
+  },
+  "bin": {
+    "cap-electron": "./src/cli.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/cap-electron.test.mts",
+    "build:prebuilt": "node scripts/build-prebuilt.mts --pack"
+  },
+  "license": "Apache-2.0"
+}

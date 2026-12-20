@@ -1,0 +1,13 @@
+name: SemVer-Triplet Release — Electron Compatibility Capability
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  triplet-release:
+    uses: awesome-os/.github/.github/workflows/capability-triplet-release.yml@main
